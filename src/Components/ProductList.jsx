@@ -5,63 +5,63 @@ const ProductList = ({
   addToCart,
   dispatch,
 }) => {
-
   return (
-
     <div
-      style={{
-        display: "grid",
-        gridTemplateColumns:
-          "repeat(4,1fr)",
-        gap: "20px",
-      }}
+      className="
+        grid
+        grid-cols-1
+        sm:grid-cols-1
+        md:grid-cols-2
+        lg:grid-cols-3
+        gap-5
+        p-5
+      "
     >
-
       {items.map((product) => (
-
         <div
           key={product.id}
-          style={{
-            border:
-              "1px solid gray",
-            padding: "10px",
-            borderRadius:
-              "10px",
-            backgroundColor:
-              "white",
-          }}
+          className="
+            border
+            rounded-xl
+            bg-white
+            shadow-md
+            p-4
+            hover:shadow-xl
+            transition
+            duration-300
+          "
         >
-
           {/* IMAGE */}
           <img
             src={product.thumbnail}
             alt={product.title}
-            width="100%"
-            height="200px"
-            style={{
-              borderRadius:
-                "10px",
-            }}
+            className="
+              w-full
+              h-[220px]
+              object-cover
+              rounded-lg
+            "
           />
 
           {/* TITLE */}
           <h2
-            style={{
-              marginTop: "10px",
-              fontSize: "22px",
-              fontWeight: "bold",
-            }}
+            className="
+              mt-3
+              text-xl
+              font-bold
+            "
           >
             {product.title}
           </h2>
 
           {/* PRICE */}
           <p
-            style={{
-              marginTop: "8px",
-              color: "green",
-              fontSize: "18px",
-            }}
+            className="
+              mt-2
+              text-green-600
+              text-lg
+              font-semibold
+            "
           >
             ${product.price}
           </p>
@@ -73,28 +73,23 @@ const ProductList = ({
                 addToCart(product)
               )
             }
-            style={{
-              marginTop: "15px",
-              width: "100%",
-              backgroundColor:
-                "green",
-              color: "white",
-              padding: "10px",
-              border: "none",
-              borderRadius:
-                "8px",
-              cursor: "pointer",
-              fontSize: "16px",
-              fontWeight: "bold",
-            }}
+            className="
+              mt-4
+              w-full
+              bg-green-600
+              hover:bg-green-700
+              text-white
+              py-2
+              rounded-lg
+              font-semibold
+              transition
+              duration-300
+            "
           >
             Add To Cart
           </button>
-
         </div>
-
       ))}
-
     </div>
   );
 };
